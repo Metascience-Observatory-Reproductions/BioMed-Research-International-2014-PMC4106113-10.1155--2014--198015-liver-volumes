@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sci = lambda d: "0" if d == 0 else f"{d:.2e}"   # published minus generated
 
 # --- the generating recipe ---------------------------------------------------------------
 rs = np.random.RandomState(5489)          # MATLAB: rng('default')  (or a fresh session)
@@ -44,9 +45,11 @@ for i, r in enumerate(pub):
         n_ok += ok
         n += 1
         row[f"{col}_published"] = r[col]
-        row[f"{col}_generated"] = s
-        row[f"{col}_match"] = "yes" if ok else "NO"
+        row[f"{col}_generated"] = repr(float(g[i]))
+        row[f"{col}_diff"] = sci(p - g[i])
+        row[f"{col}_ok"] = ok
     out.append(row)
+ok_flags = [{k: r.pop(k) for k in list(r) if k.endswith("_ok")} for r in out]
 
 with open(HERE / "compare.csv", "w", newline="") as f:
     w = csv.DictWriter(f, list(out[0]))
@@ -57,9 +60,10 @@ hdr = f"{'#':>3} | {'manual (pub / gen)':>21} | {'calc (pub / gen)':>21} | {'abs
 print(hdr)
 print("-" * len(hdr))
 for r in out:
-    print(f"{r['number']:>3} | {r['manual_ml_published']:>10} {r['manual_ml_generated']:>10} | "
-          f"{r['calc_ml_published']:>10} {r['calc_ml_generated']:>10} | "
-          f"{r['abs_err_ml_published']:>8} {r['abs_err_ml_generated']:>8} | "
-          f"{r['pct_err_published']:>7} {r['pct_err_generated']:>7}")
+    g2 = {c: f"{float(r[c + '_generated']):.2f}" for c in gen}
+    print(f"{r['number']:>3} | {r['manual_ml_published']:>10} {g2['manual_ml']:>10} | "
+          f"{r['calc_ml_published']:>10} {g2['calc_ml']:>10} | "
+          f"{r['abs_err_ml_published']:>8} {g2['abs_err_ml']:>8} | "
+          f"{r['pct_err_published']:>7} {g2['pct_err']:>7}")
 print(f"\n{n_ok} of {n} published cells (rows 21-34, four columns) reproduced exactly at 2 decimals.")
 sys.exit(0 if n_ok == n else 1)

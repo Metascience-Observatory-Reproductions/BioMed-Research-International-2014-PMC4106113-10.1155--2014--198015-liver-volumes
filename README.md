@@ -1,4 +1,4 @@
-# PMC4106113: Table 2, patients 21–34
+# Reproducing data in "A Low-Interaction Automatic 3D Liver Segmentation Method Using Computed Tomography for Selective Internal Radiation Therapy" with a random number generator
 
 **Paper.** Goryawala M., et al. "A Low-Interaction Automatic 3D Liver Segmentation Method Using
 Computed Tomography for Selective Internal Radiation Therapy." *BioMed Research International*
@@ -34,7 +34,7 @@ abserr = abs(manual - calc);       % "Absolute error (mL)"
 
 ### Published vs generated values
 
-Table 2 of the paper, rows 21–34, with the paper's column names. "Published" is the value as printed, and "generated" is the output of the script above, rounded to two decimals. All 56 pairs are identical. The paper's sixth column, "Average Dice coefficient", is left out because no generator reproduces it (see *Not explained*).
+Table 2 of the paper, rows 21–34, with the paper's column names. "Published" is the value as printed, and "generated" is the output of the script above, rounded to two decimals; `compare.csv` has the unrounded values and the difference. All 56 pairs are identical. The paper's sixth column, "Average Dice coefficient", is left out because no generator reproduces it (see *Not explained*).
 
 <table>
   <thead>
@@ -131,8 +131,7 @@ DOI 10.25148/etd.fi12050223 no longer resolves.
 
 ## Status
 
-- Detected by the `rngdetect` Europe PMC table screen (2026-11-08) with 89 + 69 bits of evidence,
-  then reproduced independently with plain NumPy and with Octave.
+- Found with `rngdetect` version 0.1.0 (Europe PMC table screen, 2026-11-08), then reproduced independently with plain NumPy and with Octave.
 - Reviewer verdict: *pending*.
 - This folder documents a reproducible numerical match. It does not establish how or why the
   values entered the paper.
@@ -145,18 +144,9 @@ scripts are self-contained (NumPy, and MATLAB/GNU Octave or R where the authors 
 that language), so you do not need to trust any detection tool: run them and compare the output
 with the published values.
 
-**How it was found.** The case comes from the `rngdetect` screen of every table in the Europe PMC open-access corpus (7.96M articles, 35.7M numeric columns).
-- **Index.** The screen indexes the output streams of common generators (NumPy legacy and
-  `default_rng`, R, MATLAB, Stata, Python `random`) for 1,104 seeds that people actually type.
-- **Search.** It looks for columns that equal `a + b × stream` within rounding, at any stream
-  position.
-- **Threshold.** A column is reported only when the chance of an accidental match is below
-  2^−36 per column. That threshold already accounts for the size of the search.
-- **Calibration.** 1,104 random 63-bit seeds that nobody would type gave no hits on the pilot.
-
-The match was then replayed independently and reviewed against the paper's text. The scripts
+The match was replayed independently and reviewed against the paper's text. The scripts
 and this write-up were prepared with AI assistance (Claude); `replay.py` fails unless every
-published cell is reproduced, and CI reruns it on every push.
+published cell is reproduced.
 
 **Reading it.** A reproduced column shows that the published numbers equal a generator's
 output. It does not show how they got there. There can be innocent explanations, such as a
@@ -173,7 +163,7 @@ unexplained.
 | `replay.py` | regenerates the values with NumPy and compares every cell; exits non-zero on any mismatch |
 | `replay.m` / `replay.R` | the same recipe in MATLAB/Octave or R |
 | `checks.py` | internal-consistency checks that need no generator |
-| `compare.csv` | published vs regenerated values, written by `replay.py` |
+| `compare.csv` | published value, generated value (the generator's exact output) and diff (published − generated), written by `replay.py` |
 | `sources/` | downloaded papers and data for local reference; not committed (see `.gitignore`) |
 
 ## Run
@@ -181,3 +171,5 @@ unexplained.
     pip install -r requirements.txt
     python replay.py
     python checks.py
+
+**Funding stated** (Acknowledgments). "The work has been supported by the National Science Foundation under Grants CNS-0959985, HRD-0833093, CNS-1042341, and IIP-1230661, as well as the AG025711-01 (1P50). The support of the Ware Foundation and the Wien Center for Alzheimer's Disease and Memory Disorders at Mount Sinai Medical Center is greatly appreciated."
