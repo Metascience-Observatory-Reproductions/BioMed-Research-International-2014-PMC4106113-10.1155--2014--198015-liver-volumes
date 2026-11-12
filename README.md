@@ -154,6 +154,30 @@ placeholder table left in by mistake, a disclosed simulation we missed, or undis
 anonymisation. The sections above state what the paper says about the values and what is still
 unexplained.
 
+<!-- rngdetect-kit:start -->
+## Generator details
+
+Every block the `rngdetect` screen matched in this paper, with the call that regenerates it.
+`rngdetect_replay_kit/` replays each block in a fresh session and checks it cell by cell against the
+published values (`published_values.csv` gives each value's sheet and cell). The kit is
+written automatically from the screen's fits and covers only those blocks; the sections above
+cover the rest of the reproduction.
+
+| block | where | Python (NumPy) | MATLAB / R | stream positions | values reproduced |
+|---|---|---|---|---|---|
+| F1B1 | Table 2, column 'Manual segmentation volumes (mL)' | `np.random.seed(5489)`, then `750 + 1500 * np.random.random_sample(364)` | `rng('default')`, then `750 + 1500 * rand(364, 1)` | 350–363 | 14 of 14 |
+| F1B2 | Table 2, column '% Error' | `np.random.seed(5489)`, then `-10 + 9 * np.random.random_sample(378)` | `rng('default')`, then `-10 + 9 * rand(378, 1)` | 364–377 | 14 of 14 |
+
+- **Stream positions** are 0-based draws after seeding. A block starting at position *k* takes
+  the values that follow the first *k* draws; the code draws through the block's last position
+  and keeps the block's slice (see `replay.py`).
+- **Consecutive blocks.** Blocks under one seed whose positions follow on from each other are
+  consistent with one run of the generator drawing them in order.
+- **MATLAB.** `rng(seed); rand` gives the same stream as NumPy's `RandomState(seed).random_sample`;
+  `rng('default')` is seed 5489. `replay.m` runs in MATLAB and in GNU Octave (Octave loads the
+  MT19937 state file).
+<!-- rngdetect-kit:end -->
+
 ## Files
 
 | file | contents |
@@ -165,11 +189,13 @@ unexplained.
 | `checks.py` | internal-consistency checks that need no generator |
 | `compare.csv` | published value, generated value (the generator's exact output) and diff (published − generated), written by `replay.py` |
 | `sources/` | downloaded papers and data for local reference; not committed (see `.gitignore`) |
+| `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), and the `compare.csv` they write |
 
 ## Run
 
     pip install -r requirements.txt
     python replay.py
     python checks.py
+    cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 
 **Funding stated** (Acknowledgments). "The work has been supported by the National Science Foundation under Grants CNS-0959985, HRD-0833093, CNS-1042341, and IIP-1230661, as well as the AG025711-01 (1P50). The support of the Ware Foundation and the Wien Center for Alzheimer's Disease and Memory Disorders at Mount Sinai Medical Center is greatly appreciated."
