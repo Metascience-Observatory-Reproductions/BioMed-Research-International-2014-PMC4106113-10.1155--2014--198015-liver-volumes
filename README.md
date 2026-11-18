@@ -11,6 +11,10 @@ error, % error and Dice coefficient. The paper describes the manual volumes as t
 clinical expert at Jackson North Medical Center", used as the gold standard. The calculated
 volumes are described as the algorithm's output, averaged over 3 users who each initialised it.
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Finding
 
 Rows 21–34 of four columns are reproduced exactly, all 56 cells to two decimals, by these lines
@@ -199,7 +203,3 @@ cover the rest of the reproduction.
     cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 
 **Funding stated** (Acknowledgments). "The work has been supported by the National Science Foundation under Grants CNS-0959985, HRD-0833093, CNS-1042341, and IIP-1230661, as well as the AG025711-01 (1P50). The support of the Ware Foundation and the Wien Center for Alzheimer's Disease and Memory Disorders at Mount Sinai Medical Center is greatly appreciated."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
